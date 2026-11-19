@@ -1,0 +1,23 @@
+###
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username":"jisna",
+    "email":"jisna@gmail.com",
+    "password":"jisna@123"
+}
+
+###
+POST http://127.0.0.1:8000/login/
+Content-Type: application/json
+
+{
+    "username":"jisna",
+    "password":"jisna@123"
+}
+
+###
+POST http://127.0.0.1:8000/logout/
+Content-Type: application/json
+Authorization: Token 8f62940fc42feb95f68d463c14f9bc7fd1e6bdd0
