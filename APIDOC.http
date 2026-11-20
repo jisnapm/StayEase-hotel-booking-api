@@ -3,9 +3,9 @@ POST http://127.0.0.1:8000/register/
 Content-Type: application/json
 
 {
-    "username":"jisna",
-    "email":"jisna@gmail.com",
-    "password":"jisna@123"
+    "username":"aisha",
+    "email":"aisha@gmail.com",
+    "password":"aisha@123"
 }
 
 ###
@@ -18,6 +18,57 @@ Content-Type: application/json
 }
 
 ###
+POST http://127.0.0.1:8000/login/
+Content-Type: application/json
+
+{
+    "username":"aisha",
+    "password":"aisha@123"
+}
+
+###
 POST http://127.0.0.1:8000/logout/
 Content-Type: application/json
-Authorization: Token 8f62940fc42feb95f68d463c14f9bc7fd1e6bdd0
+Authorization: Token da29f0de3925429621413c3f5f99fe1360d4b11d
+
+###
+GET http://127.0.0.1:8000/hotels/
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/hotels/1/
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/hotels/1/rooms/
+Accept: application/json
+
+
+
+###
+GET http://127.0.0.1:8000/hotels/mine/
+Accept: application/json
+Authorization: Token da29f0de3925429621413c3f5f99fe1360d4b11d
+
+###
+POST http://127.0.0.1:8000/hotels/mine/
+Content-Type: application/json
+Authorization: Token 469919983c20b3a33b9ff75d0ab0a0677688b527
+
+{
+    "name":"Paradise Hotel",
+    "city":"Goa",
+    "address":"North Goa",
+    "description":"demo"
+}
+
+
+###
+PATCH http://127.0.0.1:8000/hotels/mine/2/
+Content-Type: application/json
+Authorization: Token 469919983c20b3a33b9ff75d0ab0a0677688b527
+
+{
+    "description":"demo"
+}
+

@@ -23,6 +23,17 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('register/', v.RegistrationView.as_view()),
     path('login/', obtain_auth_token),
-    path('logout/', v.LogoutView.as_view())
+    path('logout/', v.LogoutView.as_view()),
+    # for anyone
+    path('hotels/', v.ListHotelsView.as_view()),
+    path('hotels/<int:h_id>/', v.HotelRetrieveView.as_view()),
+    path('hotels/<int:h_id>/rooms/', v.ListRoomsView.as_view()),
+
+    # for managers
+    path('hotels/mine/', v.HotelListCreateView.as_view()),
+    path('hotels/mine/<int:pk>/', v.HotelRetreiveUpdateDeleteView.as_view()),
+    # path('hotels/mine/<int:h_id>/rooms/', v.RoomListCreateView.as_view()),
+    
+
 
 ]
