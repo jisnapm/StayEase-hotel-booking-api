@@ -33,7 +33,9 @@ urlpatterns = [
     path('hotels/mine/', v.HotelListCreateView.as_view()),
     path('hotels/mine/<int:pk>/', v.HotelRetreiveUpdateDeleteView.as_view()),
     path('hotels/mine/<int:h_id>/rooms/', v.RoomListCreateView.as_view()),
-    path('hotels/mine/<int:h_id>/rooms/<int:r_no>/', v.RoomRetrievUpdateDeleteView.as_view()),
-    
+    path('hotels/mine/<int:h_id>/rooms/<str:r_no>/', v.RoomRetrieveUpdateDeleteView.as_view()),
+
+    # for bookings
+    path('hotels/<int:h_id>/rooms/<str:r_no>/bookings/', v.BookingListCreateView.as_view()),
 
 ]

@@ -31,6 +31,10 @@ POST http://127.0.0.1:8000/logout/
 Content-Type: application/json
 Authorization: Token da29f0de3925429621413c3f5f99fe1360d4b11d
 
+
+
+
+
 ###
 GET http://127.0.0.1:8000/hotels/
 Accept: application/json
@@ -42,6 +46,8 @@ Accept: application/json
 ###
 GET http://127.0.0.1:8000/hotels/1/rooms/
 Accept: application/json
+
+
 
 
 
@@ -126,3 +132,25 @@ Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
 ###
 DELETE http://127.0.0.1:8000/hotels/mine/1/rooms/103/
 Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
+
+
+
+
+
+
+###
+GET http://127.0.0.1:8000/hotels/1/rooms/101/bookings/
+Accept: application/json
+Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
+
+###
+POST http://127.0.0.1:8000/hotels/1/rooms/102/bookings/
+Content-Type: application/json
+Authorization: Token b552918d48fc1a384d400f8a75cdd91c638499e5
+
+{
+    "check_in": "2026-10-13",
+    "check_out": "2026-12-10", 
+    "guests_count": 2
+}
+
