@@ -14,9 +14,6 @@ class HotelDb(models.Model):
     def __str__(self):
         return f"{self.manager} {self.name} ({self.city})"
     
-
-from django.db import models
-
 class RoomDb(models.Model):
     ROOM_TYPES = [
         ('single', 'Single'),

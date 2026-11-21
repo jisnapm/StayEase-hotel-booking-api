@@ -26,3 +26,12 @@ class RoomSerializer(serializers.ModelSerializer):
         model = RoomDb
         fields = "__all__"
         read_only_fields = ['id', 'hotel']
+
+    def validate_room_number(self, value):
+        hotel = self.context['hotel']
+        rooms = RoomDb.objects.filter(hotel=hotel, room_number=value)
+        if self.instance:                      # when editing a room, ignore itself
+            rooms = rooms.exclude(pk=self.instance.pk)
+        if rooms.exists():
+            raise serializers.ValidationError("A room with this number already exists in this hotel")
+        return value

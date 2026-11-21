@@ -72,3 +72,57 @@ Authorization: Token 469919983c20b3a33b9ff75d0ab0a0677688b527
     "description":"demo"
 }
 
+
+
+
+###
+GET http://127.0.0.1:8000/hotels/mine/1/rooms/
+Accept: application/json
+Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
+
+
+###
+POST http://127.0.0.1:8000/hotels/mine/1/rooms/
+Content-Type: application/json
+Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
+
+{
+    "room_number": "103",
+    "room_type": "single",
+    "capacity": 1,
+    "price_per_night": "1000.00"
+}
+
+
+###
+GET http://127.0.0.1:8000/hotels/mine/1/rooms/101/
+Accept: application/json
+Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
+
+
+###
+PUT http://127.0.0.1:8000/hotels/mine/1/rooms/102/
+Content-Type: application/json
+Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
+
+{
+    "room_number": "102",
+    "room_type": "double",
+    "capacity": 2,
+    "price_per_night": "1500.00"
+}
+
+
+###
+PATCH http://127.0.0.1:8000/hotels/mine/1/rooms/103/
+Content-Type: application/json
+Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
+
+{
+    "is_active": false
+}
+
+
+###
+DELETE http://127.0.0.1:8000/hotels/mine/1/rooms/103/
+Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
