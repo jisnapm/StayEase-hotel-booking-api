@@ -6,9 +6,9 @@ from bookings.models import HotelDb
 from bookings.serializers import *
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.exceptions import PermissionDenied
-from .permissions import IsManager
+from .permissions import IsManager, IsGuest
 from django.db.models import ProtectedError
-
+from django.utils import timezone
 
 # Create your views here.
 class RegistrationView(APIView):
@@ -96,8 +96,11 @@ class HotelRetreiveUpdateDeleteView(APIView):
         hotel = get_object_or_404(HotelDb, id= pk)
         if hotel.manager != request.user:
             raise PermissionDenied("You are not authorised to access this hotel")
-        hotel.delete()
-        return Response(data= {"message":"hotel deleted!"})
+        try:
+            hotel.delete()
+        except ProtectedError:
+            return Response(data={"message": "This hotel has bookings and can't be deleted."}, status=409)
+        return Response(data={"message": "hotel deleted!"})
 
 class RoomListCreateView(APIView):
     permission_classes = [IsAuthenticated, IsManager]
@@ -178,3 +181,45 @@ class BookingListCreateView(APIView):
             serializer.save(guest=request.user, room=room)
             return Response(data=serializer.data, status=201)
         return Response(data=serializer.errors, status=400)
+
+class BookingRetrieveUpdateDeleteView(APIView):
+    permission_classes = [IsAuthenticated, IsGuest]
+    
+    def get_booking(self, request, h_id, r_no, b_id):
+        room = get_object_or_404(RoomDb, hotel_id=h_id, room_number=r_no)
+        booking = get_object_or_404(BookingDb, id=b_id, room=room)
+        self.check_object_permissions(request, booking)     # makes IsGuest run
+        return room, booking
+
+    def get(self, request, h_id, r_no, b_id):
+        room, booking = self.get_booking(request, h_id, r_no, b_id)
+        s_instance = BookingSerializer(booking)
+        return Response(data=s_instance.data)
+
+    def put(self, request, h_id, r_no, b_id):
+        form_data = request.data
+        room, booking = self.get_booking(request, h_id, r_no, b_id)
+        if booking.status != 'confirmed':
+            return Response(data={"message": "Only confirmed bookings can be edited"}, status=400)        
+        s_instance = BookingSerializer(data= form_data, instance= booking, context={'room':room, 'request':request})
+        if s_instance.is_valid(raise_exception=True):
+            s_instance.save()
+            return Response(data={"updated":s_instance.data})
+        return Response(data=s_instance.errors)
+
+    def delete(self, request, h_id, r_no, b_id):
+        room, booking = self.get_booking(request, h_id, r_no, b_id)
+        if booking.status != 'confirmed':
+            return Response(data={"message": f"A {booking.status} booking can't be cancelled"}, status=400)
+        if booking.check_in <= timezone.localdate():
+            return Response(data={"message": "You can only cancel before the check-in date"}, status=400)
+        booking.status = 'cancelled'
+        booking.save()
+        return Response(data={"message": "booking cancelled!"})
+
+class MyBookingsView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        bookings = BookingDb.objects.filter(guest=request.user)
+        return Response(data=BookingSerializer(bookings, many=True).data)

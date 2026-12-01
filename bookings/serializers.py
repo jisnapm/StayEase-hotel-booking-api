@@ -64,13 +64,14 @@ class BookingSerializer(serializers.ModelSerializer):
                 {"guests_count": f"This room fits {room.capacity} guests at most"})
 
         clash = BookingDb.objects.filter(
-            room=room, 
-            status='confirmed',
-            check_in__lt=check_out, 
-            check_out__gt=check_in,
-        ).exists()
-        if clash:
+            room=room, status='confirmed',
+            check_in__lt=check_out, check_out__gt=check_in,
+        )
+        if self.instance:                       # we're editing, so ignore this booking itself
+            clash = clash.exclude(pk=self.instance.pk)
+        if clash.exists():  
             raise serializers.ValidationError({"room": "Room is already booked for these dates"})
+
         return data
 
     def create(self, validated_data):
@@ -78,3 +79,8 @@ class BookingSerializer(serializers.ModelSerializer):
         nights = (validated_data['check_out'] - validated_data['check_in']).days
         validated_data['total_price'] = nights * room.price_per_night
         return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        nights = (validated_data['check_out'] - validated_data['check_in']).days
+        validated_data['total_price'] = nights * instance.room.price_per_night
+        return super().update(instance, validated_data)
