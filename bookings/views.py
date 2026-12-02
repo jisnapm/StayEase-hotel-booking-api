@@ -209,9 +209,9 @@ class MyBookingsView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        bookings = BookingDb.objects.filter(guest=request.user)
-        return Response(data=BookingSerializer(bookings, many=True).data)
-
+        bookings = BookingDb.objects.filter(guest=request.user).select_related('room__hotel')
+        return Response(data=BookingDetailSerializer(bookings, many=True).data)
+    
 
 class MyBookingsRetrieveUpdateDeleteView(APIView):
     permission_classes = [IsAuthenticated, IsGuest]
@@ -223,7 +223,7 @@ class MyBookingsRetrieveUpdateDeleteView(APIView):
 
     def get(self, request, b_id):
         booking = self.get_booking(request, b_id)
-        s_instance = BookingSerializer(booking)
+        s_instance = BookingDetailSerializer(booking)
         return Response(data=s_instance.data)
 
     def put(self, request, b_id):

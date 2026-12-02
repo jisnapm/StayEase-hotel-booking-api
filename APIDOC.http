@@ -161,7 +161,7 @@ Authorization: Token b552918d48fc1a384d400f8a75cdd91c638499e5
 ###
 GET http://127.0.0.1:8000/bookings/
 Accept: application/json
-Authorization: Token c7bc5ca248e211b17ab540a2be6ce5e9c5f85ea3
+Authorization: Token b552918d48fc1a384d400f8a75cdd91c638499e5
 
 ###
 GET http://127.0.0.1:8000/bookings/1/
@@ -174,12 +174,24 @@ Content-Type: application/json
 Authorization: Token b552918d48fc1a384d400f8a75cdd91c638499e5
 
 {
-    "check_in": "2026-12-13",
-    "check_out": "2026-12-15", 
+    "check_in": "2026-12-8",
+    "check_out": "2026-12-13", 
     "guests_count": 1
 }
+
+
+###
+PATCH http://127.0.0.1:8000/bookings/1/
+Content-Type: application/json
+Authorization: Token b552918d48fc1a384d400f8a75cdd91c638499e5
+
+{
+    "check_out": "2026-12-12"
+}
+
 
 ###
 DELETE http://127.0.0.1:8000/bookings/1/
 Authorization: Token b552918d48fc1a384d400f8a75cdd91c638499e5
+
 
