@@ -293,9 +293,3 @@ hotel_booking_api/
 - [ ] Prevent simultaneous double bookings with a row lock (`transaction.atomic` + `select_for_update`, needs PostgreSQL)
 - [ ] Move to PostgreSQL and deploy
 - [ ] Reviews, payments and notifications
-
-## Before deploying
-
-- Move `SECRET_KEY` out of `settings.py` and into an environment variable.
-- Set `DEBUG = False` and fill in `ALLOWED_HOSTS`.
-- Do not commit `db.sqlite3` (it is already in `.gitignore`).
