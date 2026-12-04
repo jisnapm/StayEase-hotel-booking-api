@@ -1,4 +1,4 @@
-# Hotel Booking API
+# StayEase - Hotel Booking API
 
 A REST API for booking hotel rooms, built with Django and Django REST Framework.
 Hotel managers list their hotels and rooms. Guests book rooms for a range of dates.
@@ -10,6 +10,7 @@ The server makes sure a room is never booked twice for the same night.
 - Public browsing of hotels and their active rooms
 - Hotel managers can create, edit and delete their own hotels and rooms
 - Guests can book a room, view their bookings, edit them and cancel them
+- Booking responses include the room and hotel details
 - Booking validation: date rules, room capacity, active rooms and overlap detection
 - Prices calculated by the server, never trusted from the client
 - Ownership rules enforced with custom permission classes
@@ -20,7 +21,7 @@ The server makes sure a room is never booked twice for the same night.
 - Python 3.12+
 - Django 6.x
 - Django REST Framework (token authentication)
-- SQLite (development database)
+- SQLite
 
 ## Roles
 
@@ -30,7 +31,7 @@ There is a single `User` account type. What a person can do depends on what they
 |---|---|---|
 | Visitor | Not logged in | Browse hotels and rooms |
 | Guest | Any logged-in user | Book rooms, manage their own bookings |
-| Manager | A user who created a hotel | Manage their own hotels, rooms, and see bookings for them |
+| Manager | A user who created a hotel | Manage their own hotels and rooms |
 
 ## Data model
 
@@ -102,7 +103,7 @@ Only `confirmed` bookings block a room; cancelled bookings free it again.
 ```bash
 # 1. Clone and enter the project
 git clone <your-repo-url>
-cd hotel_booking_api
+cd StayEase-hotel-booking-api
 
 # 2. Create and activate a virtual environment
 python -m venv venv
@@ -166,8 +167,6 @@ All manager endpoints require a token, and only work for hotels the user manages
 | GET, PUT, PATCH, DELETE | `/hotels/mine/<h_id>/` | Manage one of my hotels (DELETE returns 409 if it has bookings) |
 | GET, POST | `/hotels/mine/<h_id>/rooms/` | List all rooms (including inactive) / add a room |
 | GET, PUT, PATCH, DELETE | `/hotels/mine/<h_id>/rooms/<room_number>/` | Manage one room (DELETE returns 409 if it has bookings, deactivate instead) |
-| GET | `/hotels/mine/<h_id>/bookings/` | All bookings in my hotel, with guest details. Optional `?status=` filter |
-| GET | `/hotels/mine/<h_id>/rooms/<room_number>/bookings/` | Bookings for one room. Optional `?status=` filter |
 
 ### Guest bookings
 
@@ -270,7 +269,7 @@ Response (`201 Created`):
 ## Project structure
 
 ```
-hotel_booking_api/
+StayEase-hotel-booking-api/
 ├── manage.py
 ├── APIDOC.http              # ready-to-run requests
 ├── hotel_booking_api/       # project settings and root URLs
@@ -282,14 +281,3 @@ hotel_booking_api/
     ├── admin.py
     └── tests.py
 ```
-
-## Roadmap
-
-- [ ] Availability search (`GET /hotels/<id>/rooms/available/?check_in=&check_out=&guests=`)
-- [ ] Automated tests with `APITestCase`
-- [ ] Pagination and a city filter on the hotel list
-- [ ] Swagger / OpenAPI docs
-- [ ] Switch to JWT authentication
-- [ ] Prevent simultaneous double bookings with a row lock (`transaction.atomic` + `select_for_update`, needs PostgreSQL)
-- [ ] Move to PostgreSQL and deploy
-- [ ] Reviews, payments and notifications
